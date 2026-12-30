@@ -268,3 +268,61 @@ test('keyboard, English detail screens and narrow accessibility audit',async({pa
   await page.locator('[data-answer="0"]').press('Enter')
   await checkA11y(page)
 })
+
+test('language changes preserve both visibility trials and the prediction',async({page})=>{
+  await go(page)
+  await tryLesson(page,0,1)
+  await page.locator('#lang').press('Enter')
+  await expect(page.locator('#live')).toHaveText('Visible')
+  await expect(page.locator('#lang')).toBeFocused()
+  await sequence(page)
+  await expect(page.locator('.prediction')).toContainText('You may notice')
+  await page.locator('#compare').click()
+  await page.locator('#lang').click()
+  await expect(page.locator('.hint')).toContainText('minimizza')
+  await expect(page.locator('#live')).toHaveText('Visibile')
+  await sequence(page)
+  await expect(page.locator('.proof')).toContainText('Due prove, stesso segnale')
+  await expect(page.locator('.proof .reading')).toHaveCount(2)
+  await expect(page.locator('.prediction')).toContainText('Potrai accorgerti')
+})
+
+test('switching languages keeps original width and interaction counters',async({page})=>{
+  await go(page)
+  await tryLesson(page,1)
+  const before=await page.evaluate(()=>window.innerWidth)
+  await page.setViewportSize({width:788,height:820})
+  await expect(page.locator('#live')).toContainText('788 px CSS')
+  await page.locator('#lang').click()
+  await page.locator('#finish').click()
+  await expect(page.locator('#evidence')).toHaveText(before+' px CSS → 788 px CSS')
+  await tryLesson(page,7)
+  await page.locator('#tap').click()
+  await page.locator('#lang').click()
+  await expect(page.locator('#tap')).toHaveText('Tocca qui')
+  await expect(page.locator('#live')).toContainText('Clic 1')
+  await page.locator('#tap').click()
+  await page.locator('#lang').click()
+  await page.locator('#finish').click()
+  await expect(page.locator('#evidence')).toContainText('Clicks 2')
+})
+
+test('changing language during a pending permission read keeps one query per resource',async({page})=>{
+  await page.addInitScript(()=>{
+    const audit={names:[] as string[],finish:()=>{}}
+    const pending=new Promise<void>(resolve=>{audit.finish=resolve})
+    Reflect.set(window,'audit',audit)
+    Object.defineProperty(navigator,'permissions',{value:{query:async({name}:{name:string})=>{
+      audit.names.push(name)
+      await pending
+      return {state:'denied'}
+    }}})
+  })
+  await go(page)
+  await tryLesson(page,6)
+  await page.locator('#lang').click()
+  await expect(page.locator('.hint')).toContainText('Checking the browser')
+  await page.evaluate(()=>Reflect.get(window,'audit').finish())
+  await expect(page.locator('.states')).toContainText('Denied or restricted')
+  expect(await page.evaluate(()=>Reflect.get(window,'audit').names)).toEqual(['camera','microphone','geolocation','notifications','clipboard-read'])
+})

@@ -213,6 +213,28 @@ function render(focus='h1'){
   if(focus==='h1')window.scrollTo(0,0)
   else next?.scrollIntoView({block:'nearest'})
 }
+function switchLanguage(){
+  lang=lang==='it'?'en':'it'
+  setLanguage(lang)
+  if(screen!=='running')return render('#lang')
+
+  // Translate the active experiment in place. Its controller owns the existing
+  // interaction area, and a pending permission query must never be started twice.
+  document.documentElement.lang=lang
+  heading()
+  const translated=document.createElement('template')
+  translated.innerHTML=explorer()
+  for(const selector of ['.kicker','h1','.hint','.actions','aside']){
+    stage.querySelector(selector)!.replaceWith(translated.content.querySelector(selector)!)
+  }
+  const pad=translated.content.querySelector('#pad')
+  if(pad){
+    el('pad').setAttribute('aria-label',pad.getAttribute('aria-label')!)
+    el('pad').replaceChildren(...pad.childNodes)
+  }
+  if(live)el('live').innerHTML=reading(live)
+  el('lang').focus({preventScroll:true})
+}
 function openLesson(index:number,again=false){
   stop()
   active=index
@@ -287,15 +309,7 @@ document.addEventListener('click',event=>{
       heading()
       el('theme').focus()
       return
-    case 'lang':
-      lang=lang==='it'?'en':'it'
-      setLanguage(lang)
-      if(screen==='running'){
-        stop()
-        previous=undefined
-        screen='predict'
-      }
-      return render('#lang')
+    case 'lang':return switchLanguage()
     case 'technical':return changeScreen('technical')
     case 'education':case 'takeQuiz':return changeScreen('education')
     case 'explore':return openLesson(active)

@@ -1,0 +1,74 @@
+name: Publish TabUV on GitHub Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Reviewed commit on main
+        required: true
+        type: string
+      sha256:
+        description: SHA-256 of the reviewed standalone HTML
+        required: true
+        type: string
+
+permissions: {}
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Confirm the requested revision
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: test "$GITHUB_REF" = refs/heads/main && test "$GITHUB_SHA" = "$REVISION"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.11.1'
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Check portable file and stage the site
+        env:
+          EXPECTED: ${{ inputs.sha256 }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
+          mkdir site
+          cp dist/TabUV.html site/index.html
+          printf '%s  site/index.html\n' "$EXPECTED" | sha256sum --check
+          cp LICENSE site/LICENSE.txt
+          for notice in NOTICE.md PRIVACY.md; do
+            if test -f "$notice"; then cp "$notice" site/; fi
+          done
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Confirm main still points to this build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346

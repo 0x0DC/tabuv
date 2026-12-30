@@ -1,6 +1,6 @@
 # TabUV
 
-[**Open TabUV**](https://0x0dc.github.io/tabuv/) · [Download 0.1.0](https://github.com/0x0DC/tabuv/releases/tag/v0.1.0) · [Source code](https://github.com/0x0DC/tabuv) · [Project page](https://orbitadc.it/progetti/tabuv/) · [UV Suite](https://orbitadc.it/progetti/uv-suite/)
+[**Open TabUV**](https://0x0dc.github.io/tabuv/) · [Download 0.1.0](https://github.com/0x0DC/tabuv/releases/tag/v0.1.0) · [Source code](https://github.com/0x0DC/tabuv) · [Project overview on Orbita DC](https://orbitadc.it/progetti/uv-suite/#tabuv)
 
 **You can see me. What can I see about you?**
 

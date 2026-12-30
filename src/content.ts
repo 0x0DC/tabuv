@@ -15,10 +15,16 @@ const products:readonly [string,Glyph,Pair][]=[
   ['FileUV','file',['Mostra le informazioni nascoste nei file.', 'Reveal hidden information in files.']],
   ['PhotoUV','photo',['Mostra i metadati delle fotografie.', 'View photo metadata.']]
 ]
+function suiteLink(name: string) {
+  if (name === 'TabUV') return name
+  const slug = name === 'TextUV' ? 'textuv-inspector' : name.toLowerCase()
+  return `<a href="https://0x0dc.github.io/${slug}/" target="_blank" rel="noopener noreferrer">${name} <span aria-hidden="true">↗</span></a>`
+}
+
 export function directory(){
-  return `<p>${t('Cinque strumenti indipendenti e gratuiti. Le prove restano in TabUV.', 'Five free, independent tools. Your experiments stay in TabUV.')}</p>
+  return `<p>${t('Cinque strumenti indipendenti e gratuiti. Le prove restano in TabUV. Gli altri strumenti si aprono online in una nuova scheda.', 'Five free, independent tools. Your experiments stay in TabUV. Other tools open online in a new tab.')}</p>
     <ul class="directory">${products.map(([name,mark,description],i)=>
-     `<li class="${name}"><span class="glyph">${icon(mark,23)}</span><div><strong>${name}</strong>${i?'':`<small>${t('In uso','In use')}</small>`}<p>${line(description)}</p></div></li>`).join('')}</ul>`
+     `<li class="${name}"><span class="glyph">${icon(mark,23)}</span><div><strong>${suiteLink(name)}</strong>${i?'':`<small>${t('In uso','In use')}</small>`}<p>${line(description)}</p></div></li>`).join('')}</ul>`
 }
 export function privacy(){
   return `<h3>${t('Prima di una prova','Before an experiment')}</h3>

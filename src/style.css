@@ -154,6 +154,8 @@ dialog::backdrop{background:#040916c9;backdrop-filter:blur(4px)}
 .modalBody strong{color:var(--text)}
 .directory{margin-top:18px;padding:0;list-style:none}
 .directory li{gap:13px;padding:13px 10px;font-size:.89rem}
+.directory a{color:var(--accent);text-underline-offset:3px;display:inline-block;min-height:24px}
+.directory a:hover{text-decoration-thickness:2px}
 .directory strong{font-size:1rem}
 .directory small{margin-left:10px;color:var(--accent);font-weight:550}
 .directory li+li{border-bottom:1px solid var(--line)}

@@ -1,5 +1,7 @@
 # TabUV
 
+[**Open TabUV**](https://0x0dc.github.io/tabuv/) · [Download 0.1.0](https://github.com/0x0DC/tabuv/releases/tag/v0.1.0) · [Source code](https://github.com/0x0DC/tabuv) · [Project page](https://orbitadc.it/progetti/tabuv/) · [UV Suite](https://orbitadc.it/progetti/uv-suite/)
+
 **You can see me. What can I see about you?**
 
 Iride, an illustrated eye, guides you through eight browser experiments. Predict what a page can see, run a test, and compare the actual signal with a possible explanation. A separate line always describes what remains unknown. Select **EN** for English or **IT** for Italian.
@@ -75,4 +77,4 @@ See [Privacy](PRIVACY.md) for the observation boundaries and hosting considerati
 
 [TextUV](https://github.com/0x0DC/textuv-inspector) · [TabUV](https://github.com/0x0DC/tabuv) · [LinkUV](https://github.com/0x0DC/linkuv) · [FileUV](https://github.com/0x0DC/fileuv) · [PhotoUV](https://github.com/0x0DC/photouv)
 
-The tools work independently. Some repositories require access during preview.
+The tools work independently. The UV Suite menu opens the other apps in new tabs without passing your input or results.

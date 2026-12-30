@@ -21,6 +21,8 @@ The production app loads its own static assets and sends no experiment results t
 
 The provider of a hosted copy receives ordinary web requests when you load it. For instance, [GitHub Pages logs and retains visitors’ IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). Opening an external reference is an explicit action that contacts another site. These references use no referrer and open separately. For offline use open the standalone `TabUV.html` without following external links.
 
+Opening the UV Suite menu works offline. Choosing another tool follows a fixed link to GitHub Pages in a new tab. Your browser contacts the destination host without sending a referrer, your input or your results.
+
 ## Check for yourself
 
 Open the production app in an isolated browser profile, open the Network panel and wait for the page to finish loading. Clear the panel, disconnect the network and try the eight experiments, including simulations. No new application requests are required. Inspect cookies, local storage and session storage before and after **Reset**. To verify offline reopening, close the tab and open the downloaded standalone file again.
